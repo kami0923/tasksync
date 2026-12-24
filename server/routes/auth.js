@@ -29,4 +29,10 @@ router.post('/login', async (req, res) => {
   res.json({ token: createToken(user._id), user: { id: user._id, name: user.name, email: user.email } });
 });
 
+
+router.get('/me', require('../middleware/auth'), async (req, res) => {
+  const user = await User.findById(req.userId).select('name email');
+  if (!user) return res.status(404).json({ success: false, message: 'User not found' });
+  res.json({ id: user._id, name: user.name, email: user.email });
+});
 module.exports = router;

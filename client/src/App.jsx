@@ -1,20 +1,10 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import AuthPage from './AuthPage';
 
+import Dashboard from './Dashboard';
+
 function Home() {
-  if (!localStorage.getItem('token')) return <Navigate to="/login" />;
-
-  const logout = () => {
-    localStorage.removeItem('token');
-    window.location.href = '/login';
-  };
-
-  return (
-    <div className="card">
-      <h1>You are logged in</h1>
-      <button onClick={logout}>Log out</button>
-    </div>
-  );
+  return localStorage.getItem('token') ? <Dashboard /> : <Navigate to="/login" />;
 }
 
 export default function App() {

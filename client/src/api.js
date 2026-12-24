@@ -8,4 +8,12 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-export default api;
+api.interceptors.response.use((res) => res, (err) => {
+  if (err.response?.status === 401 && !err.config.url.startsWith('/auth')) {
+    localStorage.removeItem('token');
+    window.location.href = '/login';
+  }
+  return Promise.reject(err);
+});
+
+export default api; 

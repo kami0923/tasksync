@@ -3,3 +3,11 @@ body { font-family: system-ui, sans-serif; background: #f4f5f7; color: #172b4d; 
 input, button { padding: 10px; font-size: 1rem; }
 button { background: #0052cc; color: white; border: 0; border-radius: 4px; cursor: pointer; }
 .error { color: #c9372c; margin: 0; }
+
+
+main { max-width: 1000px; margin: 0 auto; padding: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.column { background: #ebecf0; border-radius: 8px; padding: 12px; }
+.task { background: white; border-radius: 6px; padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
+.High { color: #c9372c; } .Medium { color: #a54800; } .Low { color: #216e4e; }
