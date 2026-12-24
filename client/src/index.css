@@ -1,13 +1,32 @@
-body { font-family: system-ui, sans-serif; background: #f4f5f7; color: #172b4d; margin: 0; }
-.card { max-width: 340px; margin: 80px auto; padding: 24px; background: white; border-radius: 8px; display: flex; flex-direction: column; gap: 12px; }
-input, button { padding: 10px; font-size: 1rem; }
-button { background: #0052cc; color: white; border: 0; border-radius: 4px; cursor: pointer; }
-.error { color: #c9372c; margin: 0; }
+@import "tailwindcss";
 
+@theme {
+  --color-indigo-100: #e3e9ff;
+  --color-indigo-500: #4f6ef7;
+  --color-indigo-600: #2f55eb;
+  --color-indigo-700: #2442c4;
+  --color-slate-900: #121c4e;
+}
 
-main { max-width: 1000px; margin: 0 auto; padding: 16px; }
-.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
-.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-.column { background: #ebecf0; border-radius: 8px; padding: 12px; }
-.task { background: white; border-radius: 6px; padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
-.High { color: #c9372c; } .Medium { color: #a54800; } .Low { color: #216e4e; }
+@layer base {
+  body { @apply bg-slate-50 text-slate-900 antialiased; }
+  input, select { @apply rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-2 focus:outline-indigo-500; }
+  button { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700; }
+}
+
+@layer components {
+  .card { @apply mx-auto mt-24 flex max-w-sm flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm; }
+  .card h1 { @apply text-2xl font-bold; }
+  .row { @apply mb-4 flex flex-wrap items-center gap-2; }
+  .error { @apply text-sm text-red-600; }
+  .board { @apply grid grid-flow-col auto-cols-[minmax(260px,1fr)] gap-4 overflow-x-auto pb-2; }
+  .column { @apply rounded-xl bg-slate-100 p-3; }
+  .column h3 { @apply mb-3 text-sm font-semibold text-slate-600; }
+  .task { @apply mb-3 flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-4 text-sm shadow-sm; }
+  .task button { @apply border border-slate-200 bg-white text-slate-700 hover:bg-slate-100; }
+  .task button:last-child { @apply text-red-600 hover:bg-red-50; }
+  .High, .Medium, .Low { @apply w-fit rounded-full px-2 py-0.5 text-xs font-medium; }
+  .High { @apply bg-red-50 text-red-700; }
+  .Medium { @apply bg-amber-50 text-amber-700; }
+  .Low { @apply bg-green-50 text-green-700; }
+}
