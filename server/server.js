@@ -12,6 +12,7 @@ app.use('/api/tasks', require('./routes/tasks'));
 
 
 app.get('/', (req, res) => res.send('TaskSync API running'));
+
 app.get('/api/health', (req, res) => res.json({ success: true, message: 'OK' }));
 
 app.use((req, res) => res.status(404).json({ success: false, message: 'Route not found' }));

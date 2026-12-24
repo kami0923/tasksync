@@ -21,7 +21,7 @@ router.post('/', async (req, res) => {
   const data = pick(req.body);
   if (!isMember(workspace, data.assignee))
     return res.status(400).json({ message: 'Assignee must be a workspace member' });
-  res.status(201).json(await Task.create({ ...data, workspace: workspace._id }));
+  res.status(201).json(await Task.create({ ...data, workspace: workspace._id, createdBy: req.userId }));
 });
 
 router.get('/', async (req, res) => {
@@ -48,7 +48,14 @@ router.patch('/:id', async (req, res) => {
   res.json(await req.task.save());
 });
 
+router.get('/:id', async (req, res) => {
+  res.json(await req.task.populate('assignee createdBy', 'name email'));
+});
+
 router.delete('/:id', async (req, res) => {
+  const allowed = req.workspace.owner.equals(req.userId) || req.task.createdBy?.equals(req.userId);
+  if (!allowed)
+    return res.status(403).json({ message: 'Only the creator or workspace owner can delete this task' });
   await req.task.deleteOne();
   res.json({ message: 'Task deleted' });
 });

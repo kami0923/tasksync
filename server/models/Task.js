@@ -6,6 +6,7 @@ const taskSchema = new mongoose.Schema({
   description: { type: String, default: '' },
   workspace: { type: ObjectId, ref: 'Workspace', required: true },
   assignee: { type: ObjectId, ref: 'User', default: null },
+    createdBy: { type: ObjectId, ref: 'User' },
   dueDate: Date,
   priority: { type: String, enum: ['Low', 'Medium', 'High'], default: 'Medium' },
   status: { type: String, enum: ['To Do', 'Doing', 'Done'], default: 'To Do' }

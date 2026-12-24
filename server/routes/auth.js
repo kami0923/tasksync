@@ -10,6 +10,9 @@ router.post('/register', async (req, res) => {
   if (!name || !email || !password || password.length < 8)
     return res.status(400).json({ message: 'Name, email and an 8+ character password are required' });
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email).trim()))
+    return res.status(400).json({ message: 'Enter a valid email address' });
+  
   if (await User.findOne({ email: String(email).toLowerCase().trim() }))
     return res.status(409).json({ message: 'Email already registered' });
 
@@ -35,4 +38,5 @@ router.get('/me', require('../middleware/auth'), async (req, res) => {
   if (!user) return res.status(404).json({ success: false, message: 'User not found' });
   res.json({ id: user._id, name: user.name, email: user.email });
 });
+
 module.exports = router;
