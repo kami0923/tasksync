@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Toaster, toast } from 'sonner';
-import { SquareCheckBig, SquareKanban, Users, LogOut, Plus, UserMinus, Menu, FolderKanban, LayoutDashboard, Building2 } from 'lucide-react';
+import { SquareCheckBig, SquareKanban, Users, LogOut, Plus, UserMinus, Menu, LayoutDashboard, Building2 } from 'lucide-react';
 import api from './api';
 import Board from './Board';
 import Overview from './Overview';
 
 const PAGES = [['Overview', LayoutDashboard], ['Board', SquareKanban], ['Members', Users]];
+
+// Keep the saved workspace if it still exists, otherwise use the first one
+const pickWorkspace = (list, id) => (list.some((w) => w._id === id) ? id : list[0]?._id || '');
+
 export default function Dashboard() {
   const [me, setMe] = useState(null);
   const [workspaces, setWorkspaces] = useState([]);
-  const [selectedId, setSelectedId] = useState('');
+  const [selectedId, setSelectedId] = useState(() => localStorage.getItem('workspaceId') || '');
   const [page, setPage] = useState('Overview');
   const [open, setOpen] = useState(false);
   const [name, setName] = useState('');
@@ -20,7 +24,7 @@ export default function Dashboard() {
   const load = async () => {
     const { data } = await api.get('/workspaces');
     setWorkspaces(data);
-    setSelectedId((id) => id || data[0]?._id || '');
+    setSelectedId((id) => pickWorkspace(data, id));
   };
 
   const run = async (action, success) => {
@@ -34,8 +38,19 @@ export default function Dashboard() {
   };
 
   useEffect(() => {
-    run(async () => setMe((await api.get('/auth/me')).data));
+    Promise.all([api.get('/auth/me'), api.get('/workspaces')])
+      .then(([user, list]) => {
+        setMe(user.data);
+        setWorkspaces(list.data);
+        setSelectedId((id) => pickWorkspace(list.data, id));
+      })
+      .catch((err) => toast.error(err.response?.data?.message || 'Cannot reach the server'));
   }, []);
+
+  // Remember the selected workspace so a refresh does not lose it
+  useEffect(() => {
+    if (selectedId) localStorage.setItem('workspaceId', selectedId);
+  }, [selectedId]);
 
   const createWorkspace = (e) => {
     e.preventDefault();
@@ -61,6 +76,7 @@ export default function Dashboard() {
 
   const logout = () => {
     localStorage.removeItem('token');
+    localStorage.removeItem('workspaceId');
     window.location.href = '/login';
   };
 

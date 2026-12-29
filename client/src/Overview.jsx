@@ -32,7 +32,7 @@ export default function Overview({ workspace, me, onNew }) {
     api.get(`/tasks?workspace=${workspace._id}`)
       .then((res) => setTasks(res.data))
       .catch(() => setError(true));
-  }, []);
+  }, [workspace._id]);
 
   if (error) return <p className="error">Could not load tasks. Refresh to try again.</p>;
   if (!tasks) return <div className="h-64 animate-pulse rounded-2xl bg-slate-200" />;

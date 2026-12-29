@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const api = axios.create({ baseURL: 'http://localhost:5000/api' });
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+});
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
@@ -11,6 +13,7 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use((res) => res, (err) => {
   if (err.response?.status === 401 && !err.config.url.startsWith('/auth')) {
     localStorage.removeItem('token');
+    localStorage.removeItem('workspaceId');
     window.location.href = '/login';
   }
   return Promise.reject(err);

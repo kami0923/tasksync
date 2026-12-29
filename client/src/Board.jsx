@@ -34,7 +34,14 @@ useEffect(() => sessionStorage.removeItem('newTask'), []);
     }
   };
 
-  useEffect(() => { run(async () => {}); }, []);
+  useEffect(() => {
+    api.get(`/tasks?workspace=${workspace._id}`)
+      .then((res) => setTasks(res.data))
+      .catch((err) => {
+        toast.error(err.response?.data?.message || 'Could not load tasks');
+        setTasks([]);
+      });
+  }, [workspace._id]);
 
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
   const narrow = (e) => setFilter({ ...filter, [e.target.name]: e.target.value });

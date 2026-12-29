@@ -4,12 +4,16 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 
 const app = express();
-app.use(cors({ origin: 'http://localhost:5173' }));
+
+// Only these websites may call the API. Separate several addresses with commas.
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((url) => url.trim());
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/workspaces', require('./routes/workspaces'));
 app.use('/api/tasks', require('./routes/tasks'));
-
 
 app.get('/', (req, res) => res.send('TaskSync API running'));
 
