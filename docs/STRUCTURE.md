@@ -10,11 +10,19 @@ tasksync/
 │       ├── main.jsx         Starts React
 │       ├── App.jsx          Decides which page to show for each URL
 │       ├── api.js           One Axios client; adds the token to every request
-│       ├── index.css        Tailwind and shared styles
-│       ├── AuthPage.jsx     Login and register
-│       ├── Dashboard.jsx    Sidebar, workspace choice and Members page
-│       ├── Overview.jsx     Totals, progress and due soon
-│       └── Board.jsx        Kanban board and task form
+│       ├── tasks.js         Small task helpers: statuses, dates, overdue check
+│       ├── index.css        Tailwind and theme colors
+│       ├── pages/           One file for each page
+│       │   ├── AuthPage.jsx       Login and register
+│       │   ├── HomePage.jsx       Opens your last workspace
+│       │   ├── OverviewPage.jsx   Totals, progress and due soon
+│       │   ├── BoardPage.jsx      Kanban board
+│       │   ├── MembersPage.jsx    Member list
+│       │   └── NotFoundPage.jsx   404
+│       └── components/      Pieces used by the pages
+│           ├── AppLayout.jsx      Sidebar and heading around every page
+│           ├── Button, Input, Card, Badge, Modal, Avatar, EmptyState, Skeleton
+│           └── TaskCard, TaskForm
 ├── server/                  Express API (rules and data)
 │   ├── server.js            Sets up Express, routes, errors and the database
 │   ├── middleware/auth.js   Checks the login token
@@ -23,17 +31,27 @@ tasksync/
 └── docs/                    API and structure documents
 ```
 
+## Page URLs
+
+| URL | Page |
+| --- | --- |
+| `/login`, `/register` | Sign in or create an account |
+| `/` | Opens the last workspace you used |
+| `/w/:workspaceId/overview` | Overview |
+| `/w/:workspaceId/board` | Board |
+| `/w/:workspaceId/members` | Members |
+
 ## How one request travels
 
 Moving a task to Doing goes through these files:
 
-1. `Board.jsx` calls `api.patch('/tasks/:id', { status: 'Doing' })`.
+1. `BoardPage.jsx` calls `api.patch('/tasks/:id', { status: 'Doing' })`.
 2. `api.js` adds the login token to the request.
 3. `server.js` sends `/api/tasks` requests to `routes/tasks.js`.
 4. `middleware/auth.js` checks the token and sets `req.userId`.
 5. `routes/tasks.js` checks that the user belongs to the task's workspace.
 6. `models/Task.js` checks that the status is allowed, and MongoDB saves it.
-7. The answer returns to `Board.jsx`, which reloads the tasks.
+7. The answer returns to `BoardPage.jsx`, which reloads the tasks.
 
 ## Where new files will go
 
@@ -41,8 +59,6 @@ Folders are added only when they are first needed.
 
 | Folder | Holds | Added on |
 | --- | --- | --- |
-| `client/src/components/` | Shared buttons, cards, badges, pop-ups | Day 2 |
-| `client/src/pages/` | One file for each page | Day 2 |
 | `server/tests/` | Automated tests | Day 5 |
 | `server/services/` | Shared logic such as activity logging and AI | Day 8 |
 | `server/scripts/` | One-time scripts such as sample data | Day 19 |

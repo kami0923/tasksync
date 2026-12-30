@@ -1,26 +1,42 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import AuthPage from './AuthPage';
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
+import { Toaster } from 'sonner';
+import AppLayout from './components/AppLayout';
+import AuthPage from './pages/AuthPage';
+import BoardPage from './pages/BoardPage';
+import HomePage from './pages/HomePage';
+import MembersPage from './pages/MembersPage';
+import NotFoundPage from './pages/NotFoundPage';
+import OverviewPage from './pages/OverviewPage';
 
-import Dashboard from './Dashboard';
-
-function Home() {
-  return localStorage.getItem('token') ? <Dashboard /> : <Navigate to="/login" />;
+// Signed-out visitors go to the login page, which sends them back here afterwards
+function RequireAuth() {
+  const location = useLocation();
+  return localStorage.getItem('token')
+    ? <Outlet />
+    : <Navigate to="/login" replace state={{ from: location.pathname }} />;
 }
 
 export default function App() {
   return (
     <BrowserRouter>
+      <Toaster richColors position="top-right" />
       <Routes>
-        <Route path="*" element={
-  <div className="card items-center text-center">
-    <p className="text-7xl font-black text-indigo-600">404</p>
-    <h1>Page not found</h1>
-    <a className="font-semibold text-indigo-600" href="/">Go back home</a>
-  </div>
-} />
-        <Route path="/" element={<Home />} />
         <Route path="/login" element={<AuthPage key="login" mode="login" />} />
         <Route path="/register" element={<AuthPage key="register" mode="register" />} />
+
+        <Route element={<RequireAuth />}>
+          <Route element={<AppLayout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/w/:workspaceId">
+              <Route index element={<Navigate to="overview" replace />} />
+              <Route path="overview" element={<OverviewPage />} />
+              <Route path="board" element={<BoardPage />} />
+              <Route path="members" element={<MembersPage />} />
+            </Route>
+          </Route>
+        </Route>
+
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );

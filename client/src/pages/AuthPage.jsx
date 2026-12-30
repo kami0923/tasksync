@@ -1,18 +1,9 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { SquareCheckBig, ClipboardList, Rocket, User, Mail, Lock, Eye, EyeOff, ArrowRight } from 'lucide-react';
-import api from './api';
-
-function Field({ icon: Icon, children, ...props }) {
-  return (
-    <label className="relative block">
-      <span className="sr-only">{props.placeholder}</span>
-      <Icon size={17} className="absolute top-3 left-3 text-slate-400" />
-      <input {...props} required className="w-full py-2.5 pr-11 pl-10" />
-      {children}
-    </label>
-  );
-}
+import api from '../api';
+import Button from '../components/Button';
+import { Input } from '../components/Input';
 
 export default function AuthPage({ mode }) {
   const isRegister = mode === 'register';
@@ -21,6 +12,7 @@ export default function AuthPage({ mode }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
   const Art = isRegister ? Rocket : ClipboardList;
 
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -34,21 +26,21 @@ export default function AuthPage({ mode }) {
     try {
       const { data } = await api.post(`/auth/${mode}`, body);
       localStorage.setItem('token', data.token);
-      navigate('/');
+      navigate(location.state?.from || '/', { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || 'Cannot reach the server');
       setBusy(false);
     }
   };
 
-  const password = (name, placeholder) => (
-    <Field icon={Lock} name={name} placeholder={placeholder} type={show ? 'text' : 'password'}
-      value={form[name]} onChange={change} minLength={isRegister ? 8 : undefined}>
-      <button type="button" aria-label="Show or hide password" onClick={() => setShow(!show)}
-        className="absolute top-1.5 right-1.5 bg-transparent p-2 text-slate-400 hover:bg-slate-100">
-        {show ? <EyeOff size={16} /> : <Eye size={16} />}
-      </button>
-    </Field>
+  const password = (name, label) => (
+    <Input label={label} name={name} icon={Lock} placeholder={label} type={show ? 'text' : 'password'}
+      value={form[name]} onChange={change} minLength={isRegister ? 8 : undefined} required
+      trailing={(
+        <Button variant="ghost" size="icon" aria-label={show ? 'Hide password' : 'Show password'} onClick={() => setShow(!show)}>
+          {show ? <EyeOff size={16} /> : <Eye size={16} />}
+        </Button>
+      )} />
   );
 
   return (
@@ -68,18 +60,18 @@ export default function AuthPage({ mode }) {
             <h1 className="text-2xl font-bold">{isRegister ? 'Create account' : 'Welcome back!'}</h1>
             <p className="text-sm text-slate-500">{isRegister ? 'Join TaskSync and start collaborating' : 'Sign in to your account'}</p>
           </div>
-          {isRegister && <Field icon={User} name="name" placeholder="Full name" value={form.name} onChange={change} />}
-          <Field icon={Mail} name="email" type="email" placeholder="Email address" value={form.email} onChange={change} />
+          {isRegister && <Input label="Full name" name="name" icon={User} placeholder="Full name" value={form.name} onChange={change} required />}
+          <Input label="Email address" name="email" type="email" icon={Mail} placeholder="Email address" value={form.email} onChange={change} required />
           {password('password', 'Password')}
           {isRegister && password('confirm', 'Confirm password')}
           {isRegister && <p className="text-xs text-slate-500">Use at least 8 characters.</p>}
           {error && <p role="alert" className="rounded-lg bg-red-50 p-2 text-sm text-red-700">{error}</p>}
-          <button disabled={busy} className="py-3">
+          <Button type="submit" size="lg" disabled={busy}>
             {busy ? 'Please wait...' : isRegister ? 'Create account' : 'Sign in'} <ArrowRight size={16} />
-          </button>
+          </Button>
           <p className="text-center text-sm text-slate-500">
             {isRegister ? 'Already have an account? ' : "Don't have an account? "}
-            <Link className="font-semibold text-indigo-600" to={isRegister ? '/login' : '/register'}>
+            <Link className="font-semibold text-indigo-600" to={isRegister ? '/login' : '/register'} state={location.state}>
               {isRegister ? 'Log in' : 'Sign up'}
             </Link>
           </p>

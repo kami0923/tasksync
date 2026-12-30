@@ -10,9 +10,10 @@ A MERN web app where a team shares workspaces, assigns tasks and tracks progress
 - Board with To Do, Doing and Done columns, search and filters
 - Overview page with totals, overdue tasks, progress and tasks due soon
 - Private workspaces: only members can see a workspace or its tasks
-- The selected workspace is remembered after a refresh
+- Every page has its own link, so refresh, back and shared links work
+- The last workspace you used opens first
 
-Planned next: shared UI components, profile page, automated tests and live deployment.
+Planned next: new layout, profile page, automated tests and live deployment.
 
 ## Stack
 
