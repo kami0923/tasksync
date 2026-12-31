@@ -12,8 +12,9 @@ A MERN web app where a team shares workspaces, assigns tasks and tracks progress
 - Private workspaces: only members can see a workspace or its tasks
 - Every page has its own link, so refresh, back and shared links work
 - The last workspace you used opens first
+- Works on phones, tablets and desktops
 
-Planned next: new layout, profile page, automated tests and live deployment.
+Planned next: profile page, automated tests and live deployment.
 
 ## Stack
 

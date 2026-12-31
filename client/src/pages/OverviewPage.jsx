@@ -69,7 +69,7 @@ export default function OverviewPage() {
         {stats.map(([label, value, Icon, tone]) => (
           <Card key={label}>
             <div className="flex items-center gap-3">
-              <span className={`rounded-xl p-3 ${tone}`}><Icon size={22} /></span>
+              <span className={`rounded-xl p-2 sm:p-3 ${tone}`}><Icon size={22} /></span>
               <div><p className="text-sm text-slate-500">{label}</p><p className="text-2xl font-bold">{value}</p></div>
             </div>
           </Card>

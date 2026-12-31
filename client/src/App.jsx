@@ -16,13 +16,20 @@ function RequireAuth() {
     : <Navigate to="/login" replace state={{ from: location.pathname }} />;
 }
 
+// Someone who is already signed in does not need the login page
+function GuestOnly() {
+  return localStorage.getItem('token') ? <Navigate to="/" replace /> : <Outlet />;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <Toaster richColors position="top-right" />
       <Routes>
-        <Route path="/login" element={<AuthPage key="login" mode="login" />} />
-        <Route path="/register" element={<AuthPage key="register" mode="register" />} />
+        <Route element={<GuestOnly />}>
+          <Route path="/login" element={<AuthPage key="login" mode="login" />} />
+          <Route path="/register" element={<AuthPage key="register" mode="register" />} />
+        </Route>
 
         <Route element={<RequireAuth />}>
           <Route element={<AppLayout />}>

@@ -92,8 +92,8 @@ export default function BoardPage() {
         <span className="text-sm text-slate-500">{percent}% complete</span>
       </div>
 
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        <Input label="Search tasks" name="q" icon={Search} placeholder="Search tasks" value={filter.q} onChange={narrow} />
+      <div className="mb-4 grid grid-cols-2 gap-2 sm:flex sm:items-center">
+        <Input label="Search tasks" className="col-span-2 sm:w-64" name="q" icon={Search} placeholder="Search tasks" value={filter.q} onChange={narrow} />
         <Select label="Filter by priority" name="priority" value={filter.priority} onChange={narrow}>
           <option value="">All priorities</option>
           {PRIORITIES.map((p) => <option key={p}>{p}</option>)}
@@ -102,7 +102,7 @@ export default function BoardPage() {
           <option value="">All members</option>
           {workspace.members.map((m) => <option key={m._id} value={m._id}>{m.name}</option>)}
         </Select>
-        <Button className="ml-auto" onClick={() => setForm({})}><Plus size={16} /> Add task</Button>
+        <Button className="col-span-2 sm:ml-auto" onClick={() => setForm({})}><Plus size={16} /> Add task</Button>
       </div>
 
       <div className="grid auto-cols-[minmax(260px,1fr)] grid-flow-col gap-4 overflow-x-auto pb-2">

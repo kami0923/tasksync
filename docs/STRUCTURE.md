@@ -20,7 +20,10 @@ tasksync/
 │       │   ├── MembersPage.jsx    Member list
 │       │   └── NotFoundPage.jsx   404
 │       └── components/      Pieces used by the pages
-│           ├── AppLayout.jsx      Sidebar and heading around every page
+│           ├── AppLayout.jsx      The frame around every signed-in page
+│           ├── Sidebar.jsx        Workspace choice and page links
+│           ├── ProfileMenu.jsx    Your name, email and log out
+│           ├── WorkspaceForm.jsx  Create a workspace
 │           ├── Button, Input, Card, Badge, Modal, Avatar, EmptyState, Skeleton
 │           └── TaskCard, TaskForm
 ├── server/                  Express API (rules and data)
